@@ -48,7 +48,7 @@ struct TmuxManagerSheet: View {
                     Text("服务器上的会话")
                 } footer: {
                     if let error { Text(error).foregroundStyle(.red) }
-                    else if !loading && items.isEmpty { Text("暂无会话") }
+                    else if !loading && items.isEmpty { Text("服务器上还没有 tmux 会话") }
                 }
 
                 Section {
@@ -237,7 +237,7 @@ struct ServerStatusSheet: View {
                     }
                     Section("运行中的 agent") {
                         if s.agents.isEmpty {
-                            Text("无").foregroundStyle(.secondary)
+                            Text("没有在运行的 agent").foregroundStyle(.secondary)
                         } else {
                             ForEach(s.agents, id: \.self) { a in
                                 Label(a, systemImage: "sparkles").font(.callout.monospaced())

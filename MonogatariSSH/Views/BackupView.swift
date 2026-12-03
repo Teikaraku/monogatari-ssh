@@ -35,13 +35,15 @@ struct BackupView: View {
             } header: {
                 Text("导出")
             } footer: {
-                if includeSecrets { Text("备份文件将包含明文密码和私钥") }
+                Text(includeSecrets ? "备份里会有明文密码和私钥，只存在你信任的地方。" : "不含密码和私钥，导入后要重新填写。")
             }
 
             Section {
                 Button("从文件导入", systemImage: "doc.badge.arrow.down") { importing = true }
             } header: {
                 Text("导入")
+            } footer: {
+                Text("合并到现有数据，不会删除已有内容。")
             }
 
             if let message {

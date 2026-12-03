@@ -69,7 +69,7 @@ struct SSHConfigImportView: View {
                 } header: {
                     Text("ssh config")
                 } footer: {
-                    Text("密码和私钥需导入后单独设置")
+                    Text("粘贴电脑上 ~/.ssh/config 的内容。密码和私钥不会导入，之后在主机里单独设置。")
                 }
                 if !entries.isEmpty {
                     Section("将导入 \(entries.filter(\.selected).count) 台主机") {

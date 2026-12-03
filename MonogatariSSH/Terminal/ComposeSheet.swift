@@ -68,7 +68,7 @@ struct ComposeSheet: View {
                     .padding(.horizontal, 12)
                     .overlay(alignment: .topLeading) {
                         if text.isEmpty {
-                            Text("输入内容")
+                            Text(session.host.agent == .none ? "写给终端的内容" : "写给 \(session.host.agent.title) 的内容")
                                 .foregroundStyle(.tertiary)
                                 .padding(.horizontal, 17).padding(.vertical, 8)
                                 .allowsHitTesting(false)

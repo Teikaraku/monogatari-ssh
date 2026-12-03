@@ -195,9 +195,9 @@ struct TerminalScreen: View {
             }
         } message: { p in
             if let old = p.oldFingerprint {
-                Text("\(p.host):\(p.port) 的指纹与记录不一致，可能存在中间人攻击。\n\n旧：\(old)\n新：\(p.fingerprint)")
+                Text("\(p.host):\(p.port) 的指纹和上次不一样。没有重装过这台服务器的话，可能有人在中间拦截，建议断开。\n\n旧：\(old)\n新：\(p.fingerprint)")
             } else {
-                Text("\(p.host):\(p.port)\n\(p.keyType)\n\(p.fingerprint)")
+                Text("首次连接 \(p.host):\(p.port)\n\(p.keyType)\n\(p.fingerprint)\n\n确认是你的服务器再继续。")
             }
         }
         .confirmationDialog("粘贴 \(session.pendingPaste?.split(separator: "\n").count ?? 0) 行内容？",

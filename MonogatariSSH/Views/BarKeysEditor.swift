@@ -16,7 +16,7 @@ struct BarKeysEditor: View {
                 .onMove { ids.move(fromOffsets: $0, toOffset: $1); save() }
                 .onDelete { ids.remove(atOffsets: $0); save() }
             } header: {
-                Text("已启用（\(ids.count)）")
+                Text("第二行 · 已启用 \(ids.count) 个")
             }
 
             Section("可添加") {

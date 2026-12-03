@@ -21,7 +21,7 @@ struct SessionsView: View {
         .overlay {
             if sessions.sessions.isEmpty {
                 ContentUnavailableView {
-                    Label("暂无会话", systemImage: "apple.terminal")
+                    Label("还没有打开的会话", systemImage: "apple.terminal")
                 } actions: {
                     Button("选择主机") {
                         openTab(.home)

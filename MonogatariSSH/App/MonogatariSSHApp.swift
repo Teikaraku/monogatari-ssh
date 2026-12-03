@@ -7,10 +7,6 @@ struct MonogatariSSHApp: App {
     @StateObject private var settings = AppSettings.shared
     @StateObject private var sessions = SessionManager.shared
 
-    init() {
-        DemoData.installIfRequested()
-    }
-
     var body: some Scene {
         WindowGroup {
             RootView()
@@ -28,14 +24,10 @@ struct RootView: View {
     @EnvironmentObject var sessions: SessionManager
     @EnvironmentObject var settings: AppSettings
     @Environment(\.scenePhase) private var scenePhase
-    @State private var tab: AppTab = DemoData.initialTab
+    @State private var tab: AppTab = .home
 
     var body: some View {
-        if DemoData.screen == "edit" {
-            HostEditView(host: AppStore.shared.hosts.dropFirst().first)
-        } else {
-            tabs
-        }
+        tabs
     }
 
     private var tabs: some View {

@@ -37,7 +37,7 @@ struct HostListView: View {
         .overlay {
             if store.hosts.isEmpty {
                 ContentUnavailableView {
-                    Label("暂无主机", systemImage: "desktopcomputer")
+                    Label("还没有主机", systemImage: "desktopcomputer")
                 } actions: {
                     Button("添加主机") { adding = true }.buttonStyle(.borderedProminent)
                 }

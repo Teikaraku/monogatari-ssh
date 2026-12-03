@@ -231,13 +231,6 @@ final class TerminalSession: ObservableObject, Identifiable, HostKeyPrompter {
     // MARK: 连接
 
     func connect() {
-        if DemoData.active {
-            state = .connected
-            titleModel.update("claude")
-            terminalView.feed(text: host.alias == "Box" ? DemoData.permissionSample : DemoData.terminalSample)
-            startStatusPolling()
-            return
-        }
         state = .connecting
         let dims = terminalView.terminalDimensions
         let cols = max(dims.cols, 20), rows = max(dims.rows, 5)
@@ -623,7 +616,7 @@ final class SessionManager: ObservableObject {
     private let restoreKey = "lastSessions"
 
     init() {
-        if !DemoData.active, let data = UserDefaults.standard.data(forKey: restoreKey),
+        if let data = UserDefaults.standard.data(forKey: restoreKey),
            let hosts = try? JSONDecoder().decode([Host].self, from: data) {
             // 只恢复仍存在的主机（用最新配置，但保留会话自己的 tmux 名）
             restorable = hosts.compactMap { snap in
@@ -645,7 +638,6 @@ final class SessionManager: ObservableObject {
     func persistSoon() { persist() }
 
     private func persist() {
-        guard !DemoData.active else { return }
         let hosts = sessions.map(\.host)
         if let data = try? JSONEncoder().encode(hosts) { UserDefaults.standard.set(data, forKey: restoreKey) }
         UserDefaults.standard.set(sessions.map(\.label), forKey: restoreKey + ".labels")

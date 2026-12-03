@@ -59,13 +59,17 @@ struct KeyDetailView: View {
 
     var body: some View {
         List {
-            Section("公钥") {
+            Section {
                 Text(key.publicKey).font(.caption.monospaced()).textSelection(.enabled)
                 Button("复制公钥", systemImage: "doc.on.doc") { Clipboard.copy(key.publicKey) }
                 Button("复制安装命令", systemImage: "terminal") {
                     Clipboard.copy("mkdir -p ~/.ssh && echo '\(key.publicKey)' >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys")
                 }
                 ShareLink(item: key.publicKey) { Label("分享公钥", systemImage: "square.and.arrow.up") }
+            } header: {
+                Text("公钥")
+            } footer: {
+                Text("在服务器上执行一次安装命令，之后就能用这把密钥登录。")
             }
             let users = store.hosts.filter { $0.auth == .key && $0.keyID == key.id }
             if !users.isEmpty {
@@ -98,7 +102,7 @@ struct KeyDetailView: View {
                     }
                     Button("复制私钥", systemImage: "doc.on.doc") { Clipboard.copy(priv) }
                 }
-            } header: { Text("私钥") }
+            } header: { Text("私钥") } footer: { Text("私钥只存在本机钥匙串，不会上传。") }
         }
         .navigationTitle(key.name)
     }
@@ -129,7 +133,7 @@ struct KeyImportView: View {
                         Button("选择文件", systemImage: "folder") { picking = true }
                     }
                     .buttonStyle(.borderless)
-                } header: { Text("私钥") }
+                } header: { Text("私钥") } footer: { Text("支持 OpenSSH 格式的 ED25519、RSA，PEM 格式的 ECDSA。") }
                 Section {
                     IconSecureField(symbol: "lock.fill", colors: Color.tilePurple, placeholder: "口令（没有则留空）", text: $passphrase)
                 }
@@ -240,7 +244,7 @@ struct KnownHostsView: View {
         }
         .overlay {
             if store.knownHosts.isEmpty {
-                ContentUnavailableView("暂无指纹", systemImage: "person.text.rectangle")
+                ContentUnavailableView("还没有信任的主机指纹", systemImage: "person.text.rectangle")
             }
         }
         .navigationTitle("指纹")
@@ -384,7 +388,7 @@ struct TransfersView: View {
         }
         .overlay {
             if store.transfers.isEmpty {
-                ContentUnavailableView("暂无传输记录", systemImage: "arrow.up.arrow.down")
+                ContentUnavailableView("还没有传输记录", systemImage: "arrow.up.arrow.down")
             }
         }
         .navigationTitle("传输")
